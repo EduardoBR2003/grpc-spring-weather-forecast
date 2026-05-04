@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package weather;
+
+option java_package = "com.ifgoiano.grpcspringweatherforecast.grpc";
+option java_outer_classname = "WeatherServiceProto";
+option java_multiple_files = true;
+
+service WeatherService {
+    rpc ObterTemperaturaAtual (TemperaturaRequest) returns (TemperaturaResponse);
+    rpc PrevisaoCincoDias (PrevisaoRequest) returns (PrevisaoResponse);
+    rpc ListarCidades (Empty) returns (CidadesResponse);
+    rpc CadastrarCidade (NovaCidadeRequest) returns (NovaCidadeResponse);
+    rpc EstatisticasClimaticas (EstatisticasRequest) returns (EstatisticasResponse);
+}
+
+message Empty {}
+
+message TemperaturaRequest {
+    string cidade = 1;
+}
+
+message TemperaturaResponse {
+    float temperatura = 1;
+}
+
+message PrevisaoRequest {
+    string cidade = 1;
+}
+
+message PrevisaoResponse {
+    repeated float temperaturas = 1; // 5 days
+}
+
+message CidadesResponse {
+    repeated string cidades = 1;
+}
+
+message NovaCidadeRequest {
+    string cidade = 1;
+}
+
+message NovaCidadeResponse {
+    string mensagem = 1;
+}
+
+message EstatisticasRequest {
+    string cidade = 1;
+}
+
+message EstatisticasResponse {
+    float media = 1;
+    float minima = 2;
+    float maxima = 3;
+}
